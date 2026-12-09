@@ -285,7 +285,7 @@ func decodeJSONMode(input io.Reader, mappingStore *MappingStore) error {
 
 	// Read the entire JSON structure for processing
 	var allData interface{}
-	decoder = json.NewDecoder(input)
+	decoder.UseNumber()
 	if err := decoder.Decode(&allData); err != nil {
 		return fmt.Errorf("error decoding JSON: %v", err)
 	}
